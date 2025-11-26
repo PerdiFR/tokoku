@@ -23,19 +23,7 @@ SET time_zone = "+00:00";
 
 -- --------------------------------------------------------
 
---
--- Table structure for table `failed_jobs`
---
 
-CREATE TABLE `failed_jobs` (
-  `id` bigint UNSIGNED NOT NULL,
-  `uuid` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -43,28 +31,11 @@ CREATE TABLE `failed_jobs` (
 -- Table structure for table `migrations`
 --
 
-CREATE TABLE `migrations` (
-  `id` int UNSIGNED NOT NULL,
-  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `batch` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 --
 -- Dumping data for table `migrations`
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
-(1, '2024_04_12_052307_create_tbl_roles', 1),
-(2, '2014_10_12_000000_create_users_table', 2),
-(3, '2024_04_19_062952_create_tbl_produk', 3),
-(26, '2024_05_03_035036_create_tbl_customer', 4),
-(27, '2014_10_12_100000_create_password_reset_tokens_table', 5),
-(28, '2019_08_19_000000_create_failed_jobs_table', 5),
-(29, '2019_12_14_000001_create_personal_access_tokens_table', 5),
-(30, '2024_05_03_040212_create_tbl_beli_produk', 5),
-(31, '2024_06_03_045254_create_tbl_pembayaran', 5),
-(32, '2024_06_19_033937_create_tbl_produk_terjual', 5),
-(33, '2024_07_25_120242_create_tbl_screenshots_produk', 6);
 
 -- --------------------------------------------------------
 
@@ -72,46 +43,11 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 -- Table structure for table `password_reset_tokens`
 --
 
-CREATE TABLE `password_reset_tokens` (
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `personal_access_tokens`
---
-
-CREATE TABLE `personal_access_tokens` (
-  `id` bigint UNSIGNED NOT NULL,
-  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tokenable_id` bigint UNSIGNED NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `abilities` text COLLATE utf8mb4_unicode_ci,
-  `last_used_at` timestamp NULL DEFAULT NULL,
-  `expires_at` timestamp NULL DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
+-------------------------------------------------
 
 --
 -- Table structure for table `tbl_beli_produk`
 --
-
-CREATE TABLE `tbl_beli_produk` (
-  `id` bigint UNSIGNED NOT NULL,
-  `qty` int NOT NULL,
-  `status` enum('success','pending','deny') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `order_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `produk_id` bigint UNSIGNED NOT NULL,
-  `user_id` bigint UNSIGNED NOT NULL,
-  `tanggal_transaksi` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tbl_beli_produk`
@@ -149,15 +85,6 @@ DELIMITER ;
 
 -- --------------------------------------------------------
 
---
--- Table structure for table `tbl_customer`
---
-
-CREATE TABLE `tbl_customer` (
-  `id` bigint UNSIGNED NOT NULL,
-  `nomor_telepon` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_id` bigint UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tbl_customer`
@@ -172,13 +99,6 @@ INSERT INTO `tbl_customer` (`id`, `nomor_telepon`, `user_id`) VALUES
 --
 -- Table structure for table `tbl_pembayaran`
 --
-
-CREATE TABLE `tbl_pembayaran` (
-  `id` bigint UNSIGNED NOT NULL,
-  `total` decimal(10,0) NOT NULL,
-  `metode` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `order_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tbl_pembayaran`
@@ -195,16 +115,6 @@ INSERT INTO `tbl_pembayaran` (`id`, `total`, `metode`, `order_id`) VALUES
 -- Table structure for table `tbl_produk`
 --
 
-CREATE TABLE `tbl_produk` (
-  `id` bigint UNSIGNED NOT NULL,
-  `nama` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `deskripsi` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `harga` decimal(10,0) NOT NULL,
-  `status` enum('tersedia','masih dalam pengembangan','tidak tersedia') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `file` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tbl_produk`
@@ -219,13 +129,6 @@ INSERT INTO `tbl_produk` (`id`, `nama`, `deskripsi`, `harga`, `status`, `file`, 
 
 --
 -- Table structure for table `tbl_produk_terjual`
---
-
-CREATE TABLE `tbl_produk_terjual` (
-  `id` bigint UNSIGNED NOT NULL,
-  `jumlah_terjual` int NOT NULL,
-  `produk_id` bigint UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tbl_produk_terjual`
@@ -242,18 +145,6 @@ INSERT INTO `tbl_produk_terjual` (`id`, `jumlah_terjual`, `produk_id`) VALUES
 -- Table structure for table `tbl_roles`
 --
 
-CREATE TABLE `tbl_roles` (
-  `id` bigint UNSIGNED NOT NULL,
-  `role` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `tbl_roles`
---
-
-INSERT INTO `tbl_roles` (`id`, `role`) VALUES
-(1, 'admin'),
-(2, 'costumer');
 
 -- --------------------------------------------------------
 
@@ -261,13 +152,6 @@ INSERT INTO `tbl_roles` (`id`, `role`) VALUES
 -- Table structure for table `tbl_screenshots_produk`
 --
 
-CREATE TABLE `tbl_screenshots_produk` (
-  `id` bigint UNSIGNED NOT NULL,
-  `folder` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `produk_id` bigint UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
 -- Dumping data for table `tbl_screenshots_produk`
 --
 
@@ -281,19 +165,6 @@ INSERT INTO `tbl_screenshots_produk` (`id`, `folder`, `produk_id`) VALUES
 --
 -- Table structure for table `users`
 --
-
-CREATE TABLE `users` (
-  `id` bigint UNSIGNED NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email_verified_at` timestamp NULL DEFAULT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `profile_picture` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `role_id` bigint UNSIGNED NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\BeliProdukModel;
+use App\Models\ProdukModel;
 use App\Models\User;
 
 class DashboardController extends Controller
@@ -15,14 +16,18 @@ class DashboardController extends Controller
         $total_penjualan_hari_ini = $this->getTotalPenjualanHariIni($hari_ini);
         $total_barang_terjual_hari_ini = $this->getTotalBarangTerjualHariIni($hari_ini);
         $nama_order_hari_ini = $this->getNamaOrderHariIni($hari_ini);
+// Ambil semua produk atau sesuai kebutuhan (bisa limit, where, dsb)
+        $produk = ProdukModel::all();
 
-        return view('dashboard.index', compact(
+        return view('landing', compact('produk',
+        'dashboard.index',
             'total_order_hari_ini',
             'total_penjualan_hari_ini',
             'total_barang_terjual_hari_ini',
             'nama_order_hari_ini'
         ));
     }
+
 
     protected function getTotalOrderHariIni($hari_ini)
     {

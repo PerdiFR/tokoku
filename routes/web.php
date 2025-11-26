@@ -7,6 +7,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\LandingController;
 use App\Http\Middleware\OnlyCustomer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -14,6 +15,7 @@ use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+
 
 
 /*
@@ -137,6 +139,10 @@ Route::middleware('guest')->group(function () {
         Route::post('/proses_pendaftaran', 'proses_pendaftaran');
         Route::post('/proses_lupa_password', 'proses_lupa_password');
     });
+    Route::get('/', function () {
+    return view('landing');
+});
+
 });
 
 Route::resource('menu_produk', ProductController::class, ['except' => ['index', 'show']])->middleware('prevent.customer');
