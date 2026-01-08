@@ -93,6 +93,18 @@
                                 @endif
 
                                 <div class="form-group mr-3">
+                                    <label for="img">Upload Gambar Produk <span class="text-muted small">(Opsional)</span></label>
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" name="img" id="img" accept="image/*">
+                                        <label class="custom-file-label border border-primary" for="img">
+                                            {{ $data->img ? $data->img : 'Pilih gambar baru...' }}
+                                        </label>
+                                    </div>
+                                    <small class="form-text text-muted">Biarkan kosong jika tidak ingin mengubah gambar.</small>
+                                </div>
+                                @if ($errors->has('img')) <p class="mt-3 text-danger"><i class="bi bi-exclamation-octagon-fill"></i> {{ucfirst($errors->first('img'))}}</p> @endif
+
+                                <div class="form-group mr-3">
                                     <label for="file">Upload file ZIP</label>
                                     <div class="custom-file">
                                         <input type="file" class="custom-file-input" name="file" id="file">

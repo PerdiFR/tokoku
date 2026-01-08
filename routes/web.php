@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\LandingController; // <--- Tambahkan ini
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PembayaranController;
-use App\Http\Controllers\LandingController;
 use App\Http\Middleware\OnlyCustomer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -16,17 +16,10 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
-
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
 Route::middleware('auth')->group(function () {
@@ -139,10 +132,12 @@ Route::middleware('guest')->group(function () {
         Route::post('/proses_pendaftaran', 'proses_pendaftaran');
         Route::post('/proses_lupa_password', 'proses_lupa_password');
     });
-    Route::get('/', function () {
-    return view('landing');
-});
 
+    // HAPUS ROUTE LANDING LAMA DARI SINI
 });
 
 Route::resource('menu_produk', ProductController::class, ['except' => ['index', 'show']])->middleware('prevent.customer');
+
+// --- TAMBAHKAN ROUTE LANDING DI SINI (LUAR MIDDLEWARE) ---
+// Ini memanggil Controller agar data produk terambil dari database
+Route::get('/', [LandingController::class, 'index'])->name('landing');

@@ -111,8 +111,7 @@
 
                                         <option value="masih dalam pengembangan"
                                             @if(old('status')=="masih dalam pengembangan" ) {{ 'selected' }} @endif>
-                                            Masih
-                                            Dalam Pengembangan</option>
+                                            Masih Dalam Pengembangan</option>
 
                                         <option value="tidak tersedia" @if(old('status')=="tidak tersedia" )
                                             {{ 'selected' }} @endif>Tidak Tersedia</option>
@@ -128,13 +127,22 @@
                                 @endif
 
                                 <div class="form-group mr-3">
-                                    <label for="file">Upload file ZIP</label>
+                                    <label for="img">Upload Gambar Produk <span class="text-muted small">(Opsional)</span></label>
                                     <div class="custom-file">
-                                        <input type="file" class="custom-file-input" name="file" id="file"
-                                            value="{{old('file')}}">
-                                        <label class="custom-file-label border border-primary">Choose
-                                            file...</label>
+                                        <input type="file" class="custom-file-input" name="img" id="img" accept="image/*">
+                                        <label class="custom-file-label border border-primary" for="img">Pilih gambar...</label>
                                     </div>
+                                    <small class="form-text text-muted">Format: jpg, jpeg, png. Maks: 2MB.</small>
+                                </div>
+                                @if ($errors->has('img')) <p class="mt-3 text-danger"><i class="bi bi-exclamation-octagon-fill"></i> {{ucfirst($errors->first('img'))}}</p> @endif
+                                <div class="form-group mr-3">
+                                    <label for="file">Upload file ZIP <span class="text-muted small">(Opsional)</span></label>
+
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" name="file" id="file">
+                                        <label class="custom-file-label border border-primary">Choose file...</label>
+                                    </div>
+                                    <small class="form-text text-muted">Biarkan kosong jika belum ada file.</small>
                                 </div>
 
                                 @if ($errors->has('file'))
@@ -156,5 +164,23 @@
         </div>
     </div>
 </div>
+<script>
+    // Ambil semua elemen dengan class .custom-file-input
+    const fileInputs = document.querySelectorAll('.custom-file-input');
+
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function (e) {
+            // Cek apakah ada file yang dipilih
+            if (e.target.files.length > 0) {
+                // Ambil nama file
+                var fileName = e.target.files[0].name;
+                // Cari elemen label saudaranya
+                var nextSibling = e.target.nextElementSibling;
+                // Ubah teks label
+                nextSibling.innerText = fileName;
+            }
+        });
+    });
+</script>
 
 @endsection

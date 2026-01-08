@@ -1,6 +1,6 @@
 @extends('auth.layout')
 
-@section('title', 'Login - Tokoku')
+@section('title', 'Login - Zenith Store')
 
 @section('content')
 

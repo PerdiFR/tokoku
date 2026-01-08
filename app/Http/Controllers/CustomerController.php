@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BeliProdukModel;
 use App\Models\User;
 use App\Models\CustomerModel;
-use App\Models\ProdukModel; // ← Tambahkan model Produk
+use App\Models\ProdukModel;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -13,23 +13,7 @@ use Illuminate\Support\Facades\Session;
 
 class CustomerController extends Controller
 {
-    // 🔹 Landing Page —> ditambahkan di bawah ini
-    public function landing()
-    {
-        // Ambil semua produk (atau bisa filter flash sale jika perlu)
-        $produk = ProdukModel::all();
-        $keranjang = auth()->check()
-        ? ProdukModel::where('user_id', auth()->id())->get()
-        : collect(); // gunakan collect() agar tidak null
 
-        $pesanan = auth()->check()
-        ? BeliProdukModel::where('user_id', auth()->id())->get()
-        : collect();
-
-        return view('landing', compact('produk', 'keranjang', 'pesanan'));
-    }
-
-    // 🔹 Sudah ada — tidak saya ubah
     public function index($id)
     {
         $user = User::find($id);

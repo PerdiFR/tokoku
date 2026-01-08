@@ -16,11 +16,15 @@ class AuthController extends Controller
 {
 
     protected $messages = [
+        'nama.required' => 'Nama lengkap harus diisi.',
         'email.required' => 'Email harus diisi.',
-        'email.email' => 'Email harus valid.',
-        'email.unique' => 'Email tidak tersedia.',
+        'email.email' => 'Format email tidak valid.',
+        'email.unique' => 'Email sudah terdaftar.',
+        'no_telp.required' => 'Nomor telepon harus diisi.',
+        'no_telp.numeric' => 'Nomor telepon harus berupa angka.',
         'password.required' => 'Password harus diisi.',
-        'password.min' => 'Password harus memiliki setidaknya :min karakter.',
+        'password.min' => 'Password minimal :min karakter.',
+        'password.confirmed' => 'Konfirmasi password tidak cocok.',
     ];
 
     protected function setSessionFlash($detectMessage, $message)
@@ -33,7 +37,7 @@ class AuthController extends Controller
         $initSession = session([
             'id' => $param1,
             'profile_picture' => $param2,
-            'nama_lengkap' => $param3,
+            'nama_lengkap' => $param3, // Pastikan view dashboard memanggil session('nama_lengkap')
             'email' => $param4
         ]);
         return $initSession;
@@ -97,17 +101,20 @@ class AuthController extends Controller
         ], $remember)) {
 
             $request->session()->regenerate();
+
+            // Perbaikan: Ambil nama dari kolom 'name' di DB users
             $this->setSessionHelper(
                 $userFromDatabase->id,
                 $userFromDatabase->profile_picture,
                 $userFromDatabase->name,
                 $userFromDatabase->email
             );
-            $this->setSessionFlash('success', 'Selamat datang di Tokoku.');
+
+            $this->setSessionFlash('success', 'Selamat datang di Zenith Store.');
             return ($userFromDatabase->role_id == 1 ? redirect('/') :
                 redirect('profile_customer/' . $userFromDatabase->id));
         } else {
-            $this->setSessionFlash('error', 'Proses login gagal. Pastikan dengan memasukkan identitas dengan benar.');
+            $this->setSessionFlash('error', 'Proses login gagal. Cek email dan password Anda.');
             return redirect('/login')->withErrors($validator)
                 ->withInput();
         }
@@ -120,12 +127,12 @@ class AuthController extends Controller
 
     public function proses_pendaftaran(Request $request)
     {
-        $email = $request->input('email');
-        $password = $request->input('password');
-
+        // 1. Validasi Input dari Form
         $rules = [
+            'nama' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:10',
+            'no_telp' => 'required|numeric', // Input name="no_telp"
+            'password' => 'required|min:10|confirmed', // Cek password_confirmation
         ];
 
         $validator = Validator::make($request->all(), $rules, $this->messages);
@@ -136,16 +143,23 @@ class AuthController extends Controller
                 ->withInput();
         } else {
 
+            $email = $request->input('email');
+
+            // 2. Simpan Data Akun ke Tabel Users (Tanpa no_telp)
             $newUser = User::create([
+                'name' => $request->input('nama'), // Simpan Nama
                 'email' => $email,
-                'password' => Hash::make($password),
+                'password' => Hash::make($request->input('password')),
                 'profile_picture' => (($email == "g4lihanggoro@gmail.com") ? 'avatar-admin.png' : $this->setIconProfile()),
                 'role_id' => (($email == "g4lihanggoro@gmail.com") ? 1 : 2)
             ]);
 
+            // 3. Simpan Data Customer ke Tabel tbl_customer (Dengan no_telp)
+            // Hanya buat data customer jika role bukan admin (role_id != 1)
             if ($newUser->role_id != 1) {
                 CustomerModel::create([
-                    'user_id' => $newUser->id
+                    'user_id' => $newUser->id,
+                    'nomor_telepon' => $request->input('no_telp') // Mapping input 'no_telp' ke kolom 'nomor_telepon'
                 ]);
             }
 
@@ -161,7 +175,6 @@ class AuthController extends Controller
 
     public function callback()
     {
-
         $randomString = $this->generateRandomString(15);
         $userFromGoogle = Socialite::driver('google')->user();
         $userFromDatabase = User::where('email', $userFromGoogle->getEmail())->first();
@@ -178,7 +191,8 @@ class AuthController extends Controller
 
             if ($newUser->role_id != 1) {
                 CustomerModel::create([
-                    'user_id' => $newUser->id
+                    'user_id' => $newUser->id,
+                    'nomor_telepon' => null // Set null dulu karena dari Google tidak dapat no telp
                 ]);
             }
 
@@ -190,11 +204,10 @@ class AuthController extends Controller
                 $newUser->name,
                 $newUser->email
             );
-            $this->setSessionFlash('success', 'Berhasil mendaftar. Selamat datang di Tokoku.');
+            $this->setSessionFlash('success', 'Berhasil mendaftar. Selamat datang di Zenith Store.');
             return ($newUser->role_id == 1 ? redirect('/') :
                 redirect('profile_customer/' . $newUser->id));
 
-            return redirect('/');
         } else {
 
             Auth::login($userFromDatabase);
@@ -205,7 +218,7 @@ class AuthController extends Controller
                 $userFromDatabase->name,
                 $userFromDatabase->email
             );
-            $this->setSessionFlash('success', 'Selamat datang di Tokoku.');
+            $this->setSessionFlash('success', 'Selamat datang di Zenith Store.');
             return ($userFromDatabase->role_id == 1 ? redirect('/') :
                 redirect('profile_customer/' . $userFromDatabase->id));
         }
@@ -214,13 +227,9 @@ class AuthController extends Controller
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
-
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
-
         $this->setSessionFlash('logout', 'Anda telah berhasil logout.');
-
-        return redirect('/login');
+        return redirect('/');
     }
 }
